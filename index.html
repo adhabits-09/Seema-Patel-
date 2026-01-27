@@ -20,6 +20,21 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     
+    <!-- ===== SNAP PIXEL CODE ===== -->
+    <script type='text/javascript'>
+    (function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function()
+    {a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};
+    a.queue=[];var s='script';r=t.createElement(s);r.async=!0;
+    r.src=n;var u=t.getElementsByTagName(s)[0];
+    u.parentNode.insertBefore(r,u);})(window,document,
+    'https://sc-static.net/scevent.min.js');
+    snaptr('init','7e5b159d-9c5b-4e1c-a481-58e136da3bf6',{
+    "user_email":"_INSERT_USER_EMAIL_"
+    });
+    snaptr('track','PAGE_VIEW');
+    </script>
+    <!-- End Snap Pixel Code -->
+    
     <!-- Meta Pixel Code -->
     <script>
     !function(f,b,e,v,n,t,s)
@@ -142,12 +157,12 @@
             position: relative;
             overflow: hidden;
         }
-
+        
         .wa-btn:hover {
             transform: translateY(-3px) scale(1.03);
             box-shadow: var(--warm-glow-intense), 0 15px 30px rgba(233, 30, 99, 0.4);
         }
-
+        
         .wa-btn:active {
             transform: translateY(0) scale(0.98);
         }
@@ -494,6 +509,119 @@
             animation: white-glitch 0.4s ease-in-out;
         }
 
+        /* ===== PRIVACY POLICY MODAL STYLES ===== */
+        .pp-overlay-new {
+            position: fixed;
+            inset: 0;
+            background: rgba(33, 33, 33, 0.75);
+            backdrop-filter: blur(4px);
+            z-index: 10001;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+
+        .pp-overlay-new.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .pp-modal-new {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.95);
+            width: 90%;
+            max-width: 560px;
+            max-height: 86vh;
+            background: var(--pure-white);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(233, 30, 99, 0.25);
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary-pink);
+        }
+
+        .pp-overlay-new.show .pp-modal-new {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .pp-header-new {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--creamy-peach);
+            flex-shrink: 0;
+            background: linear-gradient(135deg, var(--creamy-peach), var(--pure-white));
+            border-radius: 14px 14px 0 0;
+        }
+
+        .pp-title-new {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-pink);
+            margin: 0;
+        }
+
+        .pp-close-new {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-pink);
+            cursor: pointer;
+            transition: color 0.2s;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .pp-close-new:hover {
+            color: var(--coral);
+            background: var(--creamy-peach);
+        }
+
+        .pp-body-new {
+            padding: 1.5rem;
+            overflow-y: auto;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--charcoal);
+        }
+
+        .pp-body-new h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 1rem 0 0.5rem;
+            color: var(--primary-pink);
+        }
+
+        .pp-body-new h3:first-child {
+            margin-top: 0;
+        }
+
+        .pp-body-new p {
+            margin-bottom: 0.75rem;
+        }
+
+        .pp-footer-new {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+            color: var(--primary-pink);
+            padding-top: 1rem;
+            border-top: 1px solid var(--creamy-peach);
+        }
+
         @media (max-width: 768px) {
             section { padding: 40px 0; }
             .hero-section { padding: 50px 0 30px; }
@@ -507,6 +635,9 @@
             .wa-btn { width: 100%; justify-content: center; }
             h1.display-3 { font-size: 2rem; }
             h2.display-5 { font-size: 1.5rem; }
+            .pp-modal-new { width: 92%; border-radius: 12px; }
+            .pp-header-new { padding: 1rem; }
+            .pp-body-new { padding: 1rem; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -521,6 +652,31 @@
 
     <!-- FORM POPUP BACKDROP -->
     <div class="form-backdrop" id="formBackdrop"></div>
+
+    <!-- ===== PRIVACY POLICY MODAL ===== -->
+    <div class="pp-overlay-new" id="ppOverlayNew">
+        <div class="pp-modal-new">
+            <div class="pp-header-new">
+                <div class="pp-title-new">Privacy Policy</div>
+                <button class="pp-close-new" id="ppCloseNew">&times;</button>
+            </div>
+            <div class="pp-body-new">
+                <h3>Information We Collect</h3>
+                <p>We collect information you provide directly to us, such as your name, phone number, and email address when you contact us through WhatsApp or other channels.</p>
+
+                <h3>How We Use Your Information</h3>
+                <p>Your information is used solely to communicate with you about our training programs, provide customer support, and send updates about courses you've expressed interest in.</p>
+
+                <h3>Data Protection</h3>
+                <p>We implement appropriate security measures to protect your personal information. Your data is never sold or shared with third parties for marketing purposes.</p>
+
+                <h3>Your Rights</h3>
+                <p>You have the right to access, correct, or delete your personal information at any time. Contact us to exercise these rights or for any privacy-related concerns.</p>
+
+                <div class="pp-footer-new">By using our services, you agree to this privacy policy. Last updated: January 2026</div>
+            </div>
+        </div>
+    </div>
 
     <!-- ===== HERO SECTION ===== -->
     <section class="hero-section text-center">
@@ -821,6 +977,13 @@
                 </div>
             </div>
             
+            <!-- Privacy Policy Button -->
+            <div class="mt-4 mb-4">
+                <button class="btn btn-outline-light btn-sm" id="privacyBtn">
+                    <i data-lucide="shield-check" width="16"></i> Privacy Policy
+                </button>
+            </div>
+            
             <p class="fs-6 mb-2">🌟 Empower her with skills • 🌈 Support her with vision • 🚀 Dreams to direction</p>
             <p class="fs-4 fw-bold mb-1">❤️ With Strength & Sincerity, Seema Patel</p>
             <p class="fs-6 opacity-90 mb-0">👩‍🏫 Empowering Females to Empower</p>
@@ -877,7 +1040,7 @@
                 </form>
             </div>
         </div>
-    </section>
+    </div>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
@@ -930,7 +1093,12 @@
         const sourceInfo = document.getElementById('sourceInfo');
         const closeFormBtn = document.getElementById('closeFormBtn');
         
-        // 👇 Seema's Google Script URL
+        // Privacy Policy Elements
+        const ppOverlayNew = document.getElementById('ppOverlayNew');
+        const ppCloseNew = document.getElementById('ppCloseNew');
+        const privacyBtn = document.getElementById('privacyBtn');
+        
+        // Seema's Google Script URL
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwV7aDKFw4fo-sWowomQTWdP6KWv4aeXchwRdFWIGolyi5yOQgoSrI1qRu6CzF35rQ3Qw/exec";
         const WA_NUMBER_INT = "918141988242";
 
@@ -939,6 +1107,11 @@
             formBackdrop.classList.add('show');
             formContainer.classList.add('show');
             document.body.style.overflow = 'hidden';
+            
+            // Track Snap Pixel lead event
+            if(typeof snaptr !== 'undefined') {
+                snaptr('track','OPEN_FORM');
+            }
         }
 
         function closeForm() {
@@ -947,9 +1120,27 @@
             document.body.style.overflow = '';
             setTimeout(() => mainForm.reset(), 300);
         }
+        
+        // Privacy Policy Functions
+        function openPPNew() {
+            ppOverlayNew.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closePPNew() {
+            ppOverlayNew.classList.remove('show');
+            document.body.style.overflow = '';
+        }
 
         formBackdrop.addEventListener('click', closeForm);
         closeFormBtn.addEventListener('click', closeForm);
+        
+        // Privacy Policy Event Listeners
+        privacyBtn.addEventListener('click', openPPNew);
+        ppCloseNew.addEventListener('click', closePPNew);
+        ppOverlayNew.addEventListener('click', function(e) {
+            if(e.target === ppOverlayNew) closePPNew();
+        });
 
         document.addEventListener('click', (e) => {
             const trigger = e.target.closest('.open-any');
@@ -970,6 +1161,11 @@
             if(!name || phone.length < 6 || !age || !gender || !profession) {
                 alert('Please fill all fields correctly.');
                 return;
+            }
+
+            // Track Snap Pixel submit event
+            if(typeof snaptr !== 'undefined') {
+                snaptr('track','SUBMIT_FORM');
             }
 
             // ---- 1) SEND DATA TO GOOGLE SHEET ----
@@ -997,8 +1193,8 @@
 
             // Track Meta Pixel events before redirect
             if (typeof fbq !== 'undefined') {
-                fbq('track', 'Contact');
-                fbq('track', 'Lead', {
+                fbq('track','Contact');
+                fbq('track','Lead', {
                     content_name: 'WhatsApp Form Submission',
                     content_category: 'Lead Generation',
                     content_source: sourceInfo.value
@@ -1010,7 +1206,10 @@
         });
 
         document.addEventListener('keydown', (e) => {
-            if(e.key === 'Escape') closeForm();
+            if(e.key === 'Escape') {
+                closeForm();
+                closePPNew();
+            }
         });
     </script>
 </body>
