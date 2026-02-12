@@ -20,32 +20,7 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     
-    <!-- ===== NEW SNAP PIXEL CODE (Updated ID) ===== -->
-    <script type='text/javascript'>
-    (function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function()
-    {a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};
-    a.queue=[];var s='script';r=t.createElement(s);r.async=!0;
-    r.src=n;var u=t.getElementsByTagName(s)[0];
-    u.parentNode.insertBefore(r,u);})(window,document,
-    'https://sc-static.net/scevent.min.js');
-
-    snaptr('init', '4bbd4d93-f80b-4795-a1e7-323427b65838', {
-    'user_email': '__INSERT_USER_EMAIL__'
-    });
-
-    snaptr('track', 'PAGE_VIEW');
-    
-    // Helper function for custom events
-    window.trackSnapEvent = function(eventName, params) {
-        if(typeof snaptr !== 'undefined') {
-            snaptr('track', eventName, params || {});
-            console.log('Snap Event Tracked:', eventName, params);
-        }
-    };
-    </script>
-    <!-- End Snap Pixel Code -->
-    
-    <!-- Meta Pixel Code -->
+    <!-- Meta Pixel Code - Updated ID -->
     <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -55,11 +30,11 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1173855581456092');
+    fbq('init', '1868748573797103');
     fbq('track', 'PageView');
     </script>
     <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1173855581456092&ev=PageView&noscript=1"
+    src="https://www.facebook.com/tr?id=1868748573797103&ev=PageView&noscript=1"
     /></noscript>
     <!-- End Meta Pixel Code -->
     
@@ -171,10 +146,17 @@
         .pp-body-new h3{font-size:1rem;font-weight:600;margin:1rem 0 0.5rem;color:var(--primary-pink);}
         .pp-footer-new{margin-top:1rem;font-size:0.85rem;font-weight:600;text-align:center;color:var(--primary-pink);padding-top:1rem;border-top:1px solid var(--creamy-peach);}
         
+        /* Mobile Optimizations - From Memory */
         @media(max-width:768px){
             section{padding:40px 0;}
             .feedback-item{width:220px;height:280px;}
             .pp-modal-new{width:92%;}
+            .container{padding-left:20px;padding-right:20px;}
+            .row.g-3 > [class*="col-"]{padding-left:10px;padding-right:10px;}
+            .stat-card{margin-bottom:15px;}
+            .display-3{font-size:2rem;}
+            .display-5{font-size:1.75rem;}
+            .wa-btn{width:100%;justify-content:center;}
         }
     </style>
 </head>
@@ -232,25 +214,25 @@
                     <p class="fs-5 mb-2">I'm a Freelancer & Mentor guiding girls and Housewives to become self independent.</p>
                     <p class="fs-5 mb-4">My vision is helping Housewives and all girls to make self dependent.</p>
                     
-                    <button class="wa-btn mb-4 open-any shine-effect" data-source="About Section" data-event="CONTACT">
+                    <button class="wa-btn mb-4 open-any shine-effect" data-source="About Section">
                         <i data-lucide="message-circle" width="20"></i>
                         Connect on WhatsApp
                     </button>
 
                     <div class="row g-3">
-                        <div class="col-md-4">
+                        <div class="col-md-4 col-12">
                             <div class="stat-card">
                                 <div class="counter" data-target="5" data-suffix="+">0</div>
                                 <div class="text-muted small">Years Experience</div>
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-4 col-12">
                             <div class="stat-card">
                                 <div class="counter" data-target="300" data-suffix="+">0</div>
                                 <div class="text-muted small">Students Helped</div>
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-4 col-12">
                             <div class="stat-card">
                                 <div class="counter" data-target="100000" data-prefix="₹">0</div>
                                 <div class="text-muted small">Monthly Earning</div>
@@ -281,7 +263,7 @@
                 </div>
             </div>
             <div class="text-center mt-4">
-                <button class="wa-btn open-any shine-effect" data-source="Feedback Section" data-event="LEAD">
+                <button class="wa-btn open-any shine-effect" data-source="Feedback Section">
                     <i data-lucide="message-circle" width="20"></i>
                     Join Our Success Stories
                 </button>
@@ -294,7 +276,7 @@
         <div class="container">
             <h2 class="text-center display-5 fw-bold mb-4">What Happens When You Join?</h2>
             <div class="row g-3">
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-6 col-lg-3 col-12">
                     <div class="step-card">
                         <div class="d-flex align-items-start gap-3">
                             <div class="step-number">1</div>
@@ -305,7 +287,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-6 col-lg-3 col-12">
                     <div class="step-card">
                         <div class="d-flex align-items-start gap-3">
                             <div class="step-number">2</div>
@@ -316,7 +298,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-6 col-lg-3 col-12">
                     <div class="step-card">
                         <div class="d-flex align-items-start gap-3">
                             <div class="step-number">3</div>
@@ -327,7 +309,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-6 col-lg-3 col-12">
                     <div class="step-card">
                         <div class="d-flex align-items-start gap-3">
                             <div class="step-number">4</div>
@@ -340,7 +322,7 @@
                 </div>
             </div>
             <div class="text-center mt-5">
-                <button class="wa-btn open-any shine-effect" data-source="Steps" data-event="START_CHECKOUT">
+                <button class="wa-btn open-any shine-effect" data-source="Steps">
                     <i data-lucide="message-circle" width="20"></i>
                     Get Started Now
                 </button>
@@ -353,7 +335,7 @@
         <div class="container">
             <h2 class="text-center display-5 fw-bold mb-4">Frequently Asked Questions</h2>
             <div class="row justify-content-center">
-                <div class="col-lg-10">
+                <div class="col-lg-10 col-12">
                     <div class="accordion" id="faqAccordion">
                         <div class="accordion-item">
                             <h2 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#faq1">What kind of work will I be doing?</button></h2>
@@ -380,13 +362,13 @@
             <div class="card border-0 p-4 mb-4" style="background: var(--pure-white); color: var(--charcoal); max-width: 800px; margin: 0 auto;">
                 <h3 class="h4 fw-bold mb-3">📲 How to Start?</h3>
                 <div class="row g-2 mb-3">
-                    <div class="col-md-4"><div class="glow-border p-3 rounded" style="background: var(--creamy-peach);"><strong>📝 Name</strong></div></div>
-                    <div class="col-md-4"><div class="glow-border p-3 rounded" style="background: var(--creamy-peach);"><strong>🎂 Age</strong></div></div>
-                    <div class="col-md-4"><div class="glow-border p-3 rounded" style="background: var(--creamy-peach);"><strong>💼 Profession</strong></div></div>
+                    <div class="col-md-4 col-12 mb-2"><div class="glow-border p-3 rounded" style="background: var(--creamy-peach);"><strong>📝 Name</strong></div></div>
+                    <div class="col-md-4 col-12 mb-2"><div class="glow-border p-3 rounded" style="background: var(--creamy-peach);"><strong>🎂 Age</strong></div></div>
+                    <div class="col-md-4 col-12 mb-2"><div class="glow-border p-3 rounded" style="background: var(--creamy-peach);"><strong>💼 Profession</strong></div></div>
                 </div>
                 <p class="fw-semibold mb-3">📌 Save My Number: 8141988242</p>
                 
-                <button class="wa-btn open-any glow-pulse mx-auto" data-source="Final CTA" data-event="PURCHASE" style="background: white; color: var(--coral);">
+                <button class="wa-btn open-any glow-pulse mx-auto" data-source="Final CTA" style="background: white; color: var(--coral);">
                     <i data-lucide="message-circle" width="22"></i>
                     Message on WhatsApp Now
                 </button>
@@ -445,7 +427,13 @@
                             </select>
                         </div>
                         <div class="col-12">
-                            <button type="submit" class="wa-btn w-100">📲 Send to WhatsApp</button>
+                            <button type="submit" class="wa-btn w-100" id="submitBtn">
+                                <span class="btn-text">📲 Send to WhatsApp</span>
+                                <span class="btn-loader d-none">
+                                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                    Sending...
+                                </span>
+                            </button>
                         </div>
                     </div>
                 </form>
@@ -492,27 +480,18 @@
         const mainForm=document.getElementById('mainForm');
         const sourceInfo=document.getElementById('sourceInfo');
         const ppOverlayNew=document.getElementById('ppOverlayNew');
-        
-        // Snap Pixel Event Helper
-        function trackSnapEvent(eventName, params) {
-            if(typeof snaptr !== 'undefined') {
-                snaptr('track', eventName, params || {});
-                console.log('Snap Event:', eventName);
-            }
-        }
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = submitBtn.querySelector('.btn-text');
+        const btnLoader = submitBtn.querySelector('.btn-loader');
 
-        function openForm(source='site', eventName='SIGN_UP'){
+        // Google Sheets Web App URL
+        const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycby3NVg6X9jugtGZAwnlgddbNDErNujgNskzXWu9LfflZjNK_Wb6cs9xWx04jGWxxdUiVg/exec';
+
+        function openForm(source='site'){
             sourceInfo.value=source;
             formBackdrop.classList.add('show');
             formContainer.classList.add('show');
             document.body.style.overflow='hidden';
-            
-            // Track Snap Pixel - Form Open
-            trackSnapEvent(eventName || 'SIGN_UP', {
-                'content_name': 'Lead Form Opened',
-                'content_category': source,
-                'content_ids': ['form_whatsapp']
-            });
         }
         
         function closeForm(){
@@ -525,7 +504,6 @@
         function openPPNew(){
             ppOverlayNew.classList.add('show');
             document.body.style.overflow='hidden';
-            trackSnapEvent('VIEW_CONTENT', {'content_name': 'Privacy Policy'});
         }
         
         function closePPNew(){
@@ -539,8 +517,7 @@
             if(trigger && !trigger.closest('#formContainer')){
                 e.preventDefault();
                 const source=trigger.getAttribute('data-source')||'Website';
-                const eventName=trigger.getAttribute('data-event')||'CONTACT';
-                openForm(source, eventName);
+                openForm(source);
             }
             
             if(e.target.closest('#privacyBtn')){
@@ -556,45 +533,77 @@
             }
         });
 
-        // Form Submit
-        mainForm.addEventListener('submit',(e)=>{
+        // Form Submit - Optimized for Cost Efficiency
+        mainForm.addEventListener('submit', async (e)=>{
             e.preventDefault();
+            
             const name=document.getElementById('inp_name').value.trim();
             const phone=document.getElementById('inp_phone').value.replace(/\D/g,'');
             const age=document.getElementById('inp_age').value;
             const gender=document.getElementById('inp_gender').value;
             const profession=document.getElementById('inp_profession').value;
+            const source = sourceInfo.value;
             
             if(!name||phone.length<6||!age||!gender||!profession){
                 alert('Please fill all fields correctly.');
                 return;
             }
 
-            // ===== SNAP PIXEL LEAD EVENT =====
-            trackSnapEvent('LEAD', {
-                'content_name': 'WhatsApp Lead Form Submitted',
-                'content_category': sourceInfo.value,
-                'value': 1,
-                'currency': 'INR'
-            });
-            
-            // Alternative Events
-            trackSnapEvent('SUBMIT_APPLICATION', {
-                'content_name': 'Course Application',
-                'status': 'submitted'
-            });
+            // Show loading state
+            btnText.classList.add('d-none');
+            btnLoader.classList.remove('d-none');
+            submitBtn.disabled = true;
 
-            // Meta Pixel
-            if(typeof fbq!=='undefined'){
-                fbq('track','Contact');
-                fbq('track','Lead',{content_name:'WhatsApp Form',content_source:sourceInfo.value});
+            // Prepare data
+            const formData = {
+                name: name,
+                phone: phone,
+                age: age,
+                gender: gender,
+                profession: profession,
+                source: source,
+                timestamp: new Date().toISOString()
+            };
+
+            try {
+                // Send to Google Sheets
+                const sheetResponse = await fetch(GOOGLE_SHEET_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                // Track ONLY Contact event (removed duplicate Lead event to reduce costs)
+                if(typeof fbq!=='undefined'){
+                    fbq('track', 'Contact', {
+                        content_name: 'WhatsApp Lead Form',
+                        content_category: source,
+                        value: 0.00,
+                        currency: 'INR'
+                    });
+                }
+
+                // WhatsApp Redirect
+                const msg=encodeURIComponent(`Hello Ma'am,\n\nI am interested in your program.\n\nName: ${name}\nPhone: ${phone}\nAge: ${age}\nGender: ${gender}\nProfession: ${profession}\n\nPlease share next steps. Thank you!`);
+                window.open(`https://wa.me/918141988242?text=${msg}`,'_blank');
+                
+                closeForm();
+                
+            } catch (error) {
+                console.error('Error:', error);
+                // Still redirect to WhatsApp even if sheet fails
+                const msg=encodeURIComponent(`Hello Ma'am,\n\nI am interested in your program.\n\nName: ${name}\nPhone: ${phone}\nAge: ${age}\nGender: ${gender}\nProfession: ${profession}\n\nPlease share next steps. Thank you!`);
+                window.open(`https://wa.me/918141988242?text=${msg}`,'_blank');
+                closeForm();
+            } finally {
+                // Reset button
+                btnText.classList.remove('d-none');
+                btnLoader.classList.add('d-none');
+                submitBtn.disabled = false;
             }
-
-            // WhatsApp Redirect
-            const msg=encodeURIComponent(`Hello Ma'am,\n\nI am interested in your program.\n\nName: ${name}\nPhone: ${phone}\nAge: ${age}\nGender: ${gender}\nProfession: ${profession}\n\nPlease share next steps. Thank you!`);
-            window.open(`https://wa.me/918141988242?text=${msg}`,'_blank');
-            
-            closeForm();
         });
 
         document.addEventListener('keydown',(e)=>{
