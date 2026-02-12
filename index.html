@@ -20,7 +20,7 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     
-    <!-- Meta Pixel Code - Updated ID -->
+    <!-- Meta Pixel Code - Updated ID with Auto-Config Disabled -->
     <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -30,6 +30,9 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
+    
+    // Disable automatic button tracking to prevent duplicate SubscribedButtonClick events
+    fbq('set', 'autoConfig', false, '1868748573797103');
     fbq('init', '1868748573797103');
     fbq('track', 'PageView');
     </script>
@@ -146,7 +149,7 @@
         .pp-body-new h3{font-size:1rem;font-weight:600;margin:1rem 0 0.5rem;color:var(--primary-pink);}
         .pp-footer-new{margin-top:1rem;font-size:0.85rem;font-weight:600;text-align:center;color:var(--primary-pink);padding-top:1rem;border-top:1px solid var(--creamy-peach);}
         
-        /* Mobile Optimizations - From Memory */
+        /* Mobile Optimizations */
         @media(max-width:768px){
             section{padding:40px 0;}
             .feedback-item{width:220px;height:280px;}
@@ -533,7 +536,7 @@
             }
         });
 
-        // Form Submit - Optimized for Cost Efficiency
+        // Form Submit - Fixed for Google Sheets
         mainForm.addEventListener('submit', async (e)=>{
             e.preventDefault();
             
@@ -554,29 +557,28 @@
             btnLoader.classList.remove('d-none');
             submitBtn.disabled = true;
 
-            // Prepare data
-            const formData = {
-                name: name,
-                phone: phone,
-                age: age,
-                gender: gender,
-                profession: profession,
-                source: source,
-                timestamp: new Date().toISOString()
-            };
+            // Prepare data as URL encoded form data (more reliable for Google Apps Script)
+            const formData = new URLSearchParams();
+            formData.append('Timestamp', new Date().toLocaleString());
+            formData.append('Name', name);
+            formData.append('Phone', phone);
+            formData.append('Age', age);
+            formData.append('Gender', gender);
+            formData.append('Profession', profession);
+            formData.append('Source', source);
 
             try {
-                // Send to Google Sheets
-                const sheetResponse = await fetch(GOOGLE_SHEET_URL, {
+                // Send to Google Sheets using URL encoded format
+                await fetch(GOOGLE_SHEET_URL, {
                     method: 'POST',
                     mode: 'no-cors',
                     headers: {
-                        'Content-Type': 'application/json',
+                        'Content-Type': 'application/x-www-form-urlencoded',
                     },
-                    body: JSON.stringify(formData)
+                    body: formData.toString()
                 });
 
-                // Track ONLY Contact event (removed duplicate Lead event to reduce costs)
+                // Track ONLY Contact event (no duplicates)
                 if(typeof fbq!=='undefined'){
                     fbq('track', 'Contact', {
                         content_name: 'WhatsApp Lead Form',
