@@ -20,7 +20,7 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     
-    <!-- Meta Pixel Code - Updated ID with Auto-Config Disabled -->
+    <!-- Meta Pixel Code -->
     <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -30,9 +30,6 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
-    
-    // Disable automatic button tracking to prevent duplicate SubscribedButtonClick events
-    fbq('set', 'autoConfig', false, '1868748573797103');
     fbq('init', '1868748573797103');
     fbq('track', 'PageView');
     </script>
@@ -208,10 +205,10 @@
                     <p class="fs-5 mb-2">I'm a Freelancer & Mentor guiding girls and Housewives to become self independent.</p>
                     <p class="fs-5 mb-4">My vision is helping Housewives and all girls to make self dependent.</p>
                     
-                    <button class="wa-btn mb-4 wa-direct shine-effect" data-source="About Section">
+                    <a href="https://wa.me/918141988242?text=I%20am%20interested%20in%20This%20work%20pls%20share%20me%20work%20detels" target="_blank" class="wa-btn mb-4 shine-effect">
                         <i data-lucide="message-circle" width="20"></i>
                         Connect on WhatsApp
-                    </button>
+                    </a>
 
                     <div class="row g-3">
                         <div class="col-md-4 col-12">
@@ -257,10 +254,10 @@
                 </div>
             </div>
             <div class="text-center mt-4">
-                <button class="wa-btn wa-direct shine-effect" data-source="Feedback Section">
+                <a href="https://wa.me/918141988242?text=I%20am%20interested%20in%20This%20work%20pls%20share%20me%20work%20detels" target="_blank" class="wa-btn shine-effect">
                     <i data-lucide="message-circle" width="20"></i>
                     Join Our Success Stories
-                </button>
+                </a>
             </div>
         </div>
     </section>
@@ -316,10 +313,10 @@
                 </div>
             </div>
             <div class="text-center mt-5">
-                <button class="wa-btn wa-direct shine-effect" data-source="Steps">
+                <a href="https://wa.me/918141988242?text=I%20am%20interested%20in%20This%20work%20pls%20share%20me%20work%20detels" target="_blank" class="wa-btn shine-effect">
                     <i data-lucide="message-circle" width="20"></i>
                     Get Started Now
-                </button>
+                </a>
             </div>
         </div>
     </section>
@@ -362,10 +359,10 @@
                 </div>
                 <p class="fw-semibold mb-3">📌 Save My Number: 8141988242</p>
                 
-                <button class="wa-btn wa-direct glow-pulse mx-auto" data-source="Final CTA" style="background: white; color: var(--coral);">
+                <a href="https://wa.me/918141988242?text=I%20am%20interested%20in%20This%20work%20pls%20share%20me%20work%20detels" target="_blank" class="wa-btn glow-pulse mx-auto" style="background: white; color: var(--coral);">
                     <i data-lucide="message-circle" width="22"></i>
                     Message on WhatsApp Now
-                </button>
+                </a>
                 
                 <div class="mt-4">
                     <button class="btn btn-outline-dark btn-sm" id="privacyBtn">
@@ -410,26 +407,6 @@
             mentorImages.style.transform=`translateX(-${currentImage*100}%)`;
         },3000);
 
-        // WhatsApp Direct Redirect Function
-        function redirectToWhatsApp(source) {
-            // Track Facebook Pixel Contact Event
-            if(typeof fbq!=='undefined'){
-                fbq('track', 'Contact', {
-                    content_name: 'WhatsApp Direct Click',
-                    content_category: source,
-                    value: 0.00,
-                    currency: 'INR'
-                });
-            }
-            
-            // WhatsApp Message
-            const message = "I am interested in This work pls share me work detels";
-            const encodedMessage = encodeURIComponent(message);
-            
-            // Redirect to WhatsApp
-            window.open(`https://wa.me/918141988242?text=${encodedMessage}`, '_blank');
-        }
-
         // Privacy Policy Logic
         const ppOverlayNew=document.getElementById('ppOverlayNew');
         
@@ -443,16 +420,8 @@
             document.body.style.overflow='';
         }
 
-        // Event Delegation for all buttons
+        // Event Delegation
         document.addEventListener('click',(e)=>{
-            // WhatsApp Direct Buttons
-            const waBtn = e.target.closest('.wa-direct');
-            if(waBtn){
-                e.preventDefault();
-                const source = waBtn.getAttribute('data-source') || 'Website';
-                redirectToWhatsApp(source);
-            }
-            
             // Privacy Policy Button
             if(e.target.closest('#privacyBtn')){
                 openPPNew();
